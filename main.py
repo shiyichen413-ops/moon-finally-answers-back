@@ -7,21 +7,22 @@ everyone who has ever stared up at it.
 
 from pathlib import Path
 
-REPLY = "For 4.5 billion years I've listened to your wishes, your howls and your 3 a.m. promises. I'm not full tonight — I'm full of it."
+PATIENCE = "For 4.5 billion years I've listened to your wishes, your howls and your 3 a.m. promises."
+PUNCHLINE = " I'm not full tonight — I'm full of it."
 
-ENTRY_FILE = Path("/output/entry.txt")
-
-
-def the_moons_answer() -> str:
-    """Return the Moon's single line, word for word."""
-    return REPLY
+REPLY_PATH = Path("/output/entry.txt")
 
 
-def persist() -> None:
-    """Write the Moon's answer to the output file as UTF-8."""
-    ENTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ENTRY_FILE.write_text(the_moons_answer() + "\n", encoding="utf-8")
+def full_reply() -> str:
+    """Combine the Moon's patience and punchline into one line."""
+    return PATIENCE + PUNCHLINE
+
+
+def emit_reply() -> None:
+    """Write the Moon's full reply to the output file as UTF-8."""
+    REPLY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPLY_PATH.write_text(full_reply() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    persist()
+    emit_reply()
