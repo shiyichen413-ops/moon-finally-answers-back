@@ -7,19 +7,25 @@ everyone who has ever stared up at it.
 
 from pathlib import Path
 
-ENTRY_TEXT = (
+LISTENED = (
     "For 4.5 billion years I've listened to your wishes, your howls "
-    "and your 3 a.m. promises. I'm not full tonight — I'm full of it."
+    "and your 3 a.m. promises. "
 )
+ANSWER = "I'm not full tonight — I'm full of it."
 
-OUTPUT_PATH = Path("/output/entry.txt")
+OUT_FILE = Path("/output/entry.txt")
 
 
-def record_entry() -> None:
+def moon_reply() -> str:
+    """Join the Moon's patience and its punchline into one line."""
+    return LISTENED + ANSWER
+
+
+def write_reply() -> None:
     """Write the Moon's line to the output file as UTF-8."""
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY_TEXT + "\n", encoding="utf-8")
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(moon_reply() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    record_entry()
+    write_reply()
